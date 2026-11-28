@@ -1,8 +1,9 @@
 /* 업무 현황 서비스 워커 — 앱 껍데기를 캐시해 오프라인에서도 열리고, 온라인일 때는 항상 최신 파일을 쓴다 */
-const CACHE = 'work-dashboard-v3';
+const CACHE = 'work-dashboard-v4';
 const ASSETS = [
   './',
   './index.html',
+  './airbnb-lecture.html',
   './styles.css',
   './app.js',
   './manifest.json',
