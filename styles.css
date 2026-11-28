@@ -1259,6 +1259,8 @@ body{
   overflow-wrap:break-word;
 }
 
+#copy-profile{white-space:normal}
+
 .profile-name{
   margin:0 0 7px;
   font-size:13.5px;
