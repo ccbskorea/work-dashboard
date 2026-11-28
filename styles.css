@@ -1358,4 +1358,7 @@ body{
   .lec-part-head{padding:10px 12px}
   .copy-head{padding:8px 11px}
   .copy-body{padding:11px 12px}
+
+  /* 모바일은 바로가기가 2줄이라 가림 방지 여백을 키운다 */
+  .lec-sec{scroll-margin-top:104px}
 }
