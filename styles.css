@@ -231,6 +231,7 @@ body{
   line-height:1.45;
   color:var(--ink-2);
   letter-spacing:-.01em;
+  word-break:keep-all;
 }
 
 .mini{
@@ -312,6 +313,8 @@ body{
   font-weight:800;
   line-height:1.32;
   letter-spacing:-.025em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
 }
 .card-sub{
   margin:0;
@@ -319,6 +322,7 @@ body{
   line-height:1.4;
   color:var(--ink-3);
   letter-spacing:-.005em;
+  word-break:keep-all;
 }
 
 .badge{
@@ -429,7 +433,7 @@ body{
 .todo input[type="checkbox"]:active{transform:scale(.9)}
 .todo input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.todo span{flex:1 1 auto;min-width:0}
+.todo span{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:break-word}
 .todo input:checked + span{
   color:var(--ink-3);
   text-decoration:line-through;
@@ -567,6 +571,7 @@ body{
 
 @media (min-width:980px){
   .app{padding-top:34px}
+  .tabs{max-width:560px}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
   .timeline{
     display:grid;
