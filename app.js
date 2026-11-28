@@ -1,4 +1,4 @@
-/* 업무 현황 대시보드 — 필터 · 체크 상태 저장 · D-day */
+/* 업무 현황 대시보드 — 필터 · 체크 상태 저장 · D-day · 요약 KPI */
 
 (function () {
   'use strict';
@@ -29,6 +29,11 @@
   var checks = loadChecks();
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.todo input[type="checkbox"]'));
 
+  function cardNames() {
+    return Array.prototype.slice.call(document.querySelectorAll('.todo[data-card]'))
+      .map(function (list) { return list.getAttribute('data-card'); });
+  }
+
   function updateProgress(cardName) {
     var list = document.querySelector('.todo[data-card="' + cardName + '"]');
     if (!list) return;
@@ -42,20 +47,40 @@
     }
   }
 
-  function updateHeroSub() {
+  /* ---------------- 요약 KPI · 헤더 문구 ---------------- */
+
+  var kpiDue = document.getElementById('kpiDue');
+  var kpiChecks = document.getElementById('kpiChecks');
+  var kpiChecksHint = document.getElementById('kpiChecksHint');
+  var heroSub = document.getElementById('heroSub');
+
+  function refreshSummary(dueCount) {
     var remaining = boxes.filter(function (b) { return !b.checked; }).length;
-    var sub = document.getElementById('heroSub');
-    if (!sub) return;
-    if (remaining === 0) {
-      sub.textContent = '체크는 다 끝났어요. 마감만 확인하면 돼요';
-    } else {
-      sub.textContent = '남은 체크 ' + remaining + '개 · 마감은 위에서 확인';
+    var total = boxes.length;
+
+    if (kpiDue && typeof dueCount === 'number') {
+      kpiDue.textContent = dueCount;
+    }
+    if (kpiChecks) {
+      kpiChecks.textContent = remaining;
+    }
+    if (kpiChecksHint) {
+      kpiChecksHint.textContent = '전체 ' + total + '개';
+    }
+    if (heroSub) {
+      if (remaining === 0) {
+        heroSub.textContent = '체크는 다 끝났어요. 마감만 확인하면 돼요';
+      } else if (typeof dueCount === 'number' && dueCount > 0) {
+        heroSub.textContent = '남은 체크 ' + remaining + '개 · 7일 안에 마감 ' + dueCount + '건';
+      } else {
+        heroSub.textContent = '남은 체크 ' + remaining + '개 · 마감은 위에서 확인';
+      }
     }
   }
 
-  function refreshAll() {
-    ['airbnb', 'personal', 'company'].forEach(updateProgress);
-    updateHeroSub();
+  function refreshAll(dueCount) {
+    cardNames().forEach(updateProgress);
+    refreshSummary(dueCount);
   }
 
   boxes.forEach(function (box) {
@@ -71,13 +96,11 @@
         delete checks[k];
       }
       saveChecks(checks);
-      var card = box.closest('.todo');
-      if (card) updateProgress(card.getAttribute('data-card'));
-      updateHeroSub();
+      var list = box.closest('.todo');
+      if (list) updateProgress(list.getAttribute('data-card'));
+      refreshSummary(window.__dueCount);
     });
   });
-
-  refreshAll();
 
   /* ---------------- 오늘 날짜 · D-day ---------------- */
 
@@ -118,6 +141,16 @@
     node.classList.toggle('is-today', diff === 0);
     node.classList.toggle('is-past', diff < 0);
   });
+
+  /* 7일 안에 닥치는 마감 개수 (타임라인 카드 기준) */
+  var dueCount = 0;
+  document.querySelectorAll('.tl[data-date]').forEach(function (node) {
+    var diff = daysBetween(today, parseDate(node.getAttribute('data-date')));
+    if (diff !== null && diff >= 0 && diff <= 7) dueCount += 1;
+  });
+  window.__dueCount = dueCount;
+
+  refreshAll(dueCount);
 
   /* ---------------- 필터 탭 ---------------- */
 

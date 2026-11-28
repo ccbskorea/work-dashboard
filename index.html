@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <title>업무 현황 · 유정</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="천유정 님의 개인 프로젝트와 보다스테이 운영 현황을 한눈에 보는 업무 대시보드">
-<meta name="theme-color" content="#F6F5FB">
+<meta name="description" content="천유정 님의 개인 프로젝트와 보다스테이 운영 현황을 한눈에 보는 업무 리포트">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F3D3E">
 <meta name="color-scheme" content="light">
 
 <link rel="manifest" href="./manifest.json">
@@ -16,22 +17,23 @@
 <!-- iOS 홈 화면 앱(PWA) 메타 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="업무 현황">
 
-<link rel="stylesheet" href="./styles.css?v=2">
+<link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
 <div class="app">
 
-  <!-- ================= 헤더 ================= -->
-  <header class="hero">
-    <div class="hero-top">
-      <p class="today-label" id="todayLabel">2026년 11월 28일 토요일</p>
-      <span class="updated" id="updatedLabel">업데이트 11/28</span>
+  <!-- ================= 리포트 헤더 ================= -->
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="mast-kicker">WORK REPORT</span>
+      <span class="mast-updated" id="updatedLabel">업데이트 11/28</span>
     </div>
-    <h1 class="title">업무 현황</h1>
-    <p class="sub" id="heroSub">급한 것부터 하나씩 보면 돼요</p>
+    <h1 class="mast-title">업무 현황</h1>
+    <p class="mast-date" id="todayLabel">2026년 11월 28일 토요일</p>
+    <p class="mast-sub" id="heroSub">남은 체크 확인 중</p>
 
     <div class="quick">
       <a class="quick-link" href="https://app.notion.com/p/426051b4d6e581048495c8f49bf9245f" target="_blank" rel="noopener">
@@ -43,6 +45,30 @@
     </div>
   </header>
 
+  <!-- ================= 요약 KPI 바 ================= -->
+  <section class="kpi" aria-label="한눈에 보기">
+    <div class="kpi-cell">
+      <span class="kpi-label">7일 내 마감</span>
+      <strong class="kpi-num" id="kpiDue">—</strong>
+      <span class="kpi-hint">11/30부터</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">남은 체크</span>
+      <strong class="kpi-num" id="kpiChecks">—</strong>
+      <span class="kpi-hint" id="kpiChecksHint">전체 0개</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">에어비앤비 1부</span>
+      <strong class="kpi-num dday" data-date="2026-12-15">D-17</strong>
+      <span class="kpi-hint">12/15 20:00</span>
+    </div>
+    <div class="kpi-cell is-quiet">
+      <span class="kpi-label">CS 점검</span>
+      <strong class="kpi-num">14<em>회</em></strong>
+      <span class="kpi-hint">4채널 · 하루</span>
+    </div>
+  </section>
+
   <!-- ================= 필터 탭 ================= -->
   <nav class="tabs" role="tablist" aria-label="업무 분류 필터">
     <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
@@ -53,7 +79,7 @@
   <!-- ================= 마감 타임라인 / 긴급 스트립 ================= -->
   <section class="strip" aria-labelledby="stripTitle">
     <div class="strip-head">
-      <h2 id="stripTitle">마감 · 긴급</h2>
+      <h2 id="stripTitle"><span class="sec-no">01</span> 마감 · 긴급</h2>
       <span class="strip-hint">옆으로 넘겨보세요</span>
     </div>
 
@@ -66,6 +92,7 @@
         </div>
         <ul class="tl-list">
           <li><span class="mini badge-company">회사</span> 백탄 알림톡 · 야놀자 복구</li>
+          <li><span class="mini badge-company">회사</span> 야놀자 입점 양식 → 배포용 양식</li>
           <li><span class="mini badge-personal">개인</span> 상생페이백 고기 구매</li>
         </ul>
       </article>
@@ -104,6 +131,11 @@
   </section>
 
   <!-- ================= 카드 ================= -->
+  <div class="sec-head">
+    <h2><span class="sec-no">02</span> 이번 주 업무</h2>
+    <span class="sec-hint">체크는 이 기기에만 저장</span>
+  </div>
+
   <main class="cards" id="cards">
 
     <!-- ① 에어비앤비 AI 온라인 밋업 강의 -->
@@ -118,9 +150,32 @@
       </div>
 
       <div class="chips">
-        <span class="chip">1부 12/15 20:00 등록</span>
-        <span class="chip">2부 12/22 20:00 운영</span>
+        <span class="chip">1부 12/15(화) 20:00 등록</span>
+        <span class="chip">2부 12/22(화) 20:00 운영</span>
         <span class="chip chip-money">각 30만 원 · 총 60만 원</span>
+      </div>
+
+      <div class="block block-personal">
+        <div class="block-head">
+          <h4>강의 핵심 소재 <span class="new-dot" aria-label="신규">NEW</span></h4>
+          <span class="tag tag-ok">반영 완료</span>
+        </div>
+        <ol class="topics">
+          <li class="topic">
+            <span class="topic-no" aria-hidden="true">①</span>
+            <div class="topic-body">
+              <p class="topic-title">AI 교육자료 템플릿 — 좋은 답변 끌어내는 구조</p>
+              <p class="topic-desc">지점·객실별 팩트 + 절대 규칙 + 상황별 응대 템플릿 + 오답 피드백 반영법, 4단으로 정리해 청중에게 그대로 배포</p>
+            </div>
+          </li>
+          <li class="topic">
+            <span class="topic-no" aria-hidden="true">②</span>
+            <div class="topic-body">
+              <p class="topic-title">토큰·비용 절감 노하우 — 96회 → 14회 차등 주기</p>
+              <p class="topic-desc">채널 중요도별로 나눠 에어비앤비 2시간·카톡 3회·톡톡 2회·DM 1회(00~09시 휴식)로 줄여 <b>약 85% 절감</b>한 실전 사례</p>
+            </div>
+          </li>
+        </ol>
       </div>
 
       <div class="block">
@@ -136,6 +191,20 @@
         </ul>
         <p class="progress" data-progress="airbnb">0 / 4 완료</p>
       </div>
+
+      <div class="block">
+        <div class="block-head">
+          <h4>11/30(월) 출근 후</h4>
+          <span class="dday dday-sm" data-date="2026-11-30">D-2</span>
+        </div>
+        <ul class="todo" data-card="handout">
+          <li><label><input type="checkbox" data-key="airbnb:yanolja-form"><span>야놀자 입점 양식 엑셀 참고하기</span></label></li>
+          <li><label><input type="checkbox" data-key="airbnb:handout"><span>에어비앤비 무료 배포용 양식 제작</span></label></li>
+        </ul>
+        <p class="progress" data-progress="handout">0 / 2 완료</p>
+      </div>
+
+      <p class="footnote">배포용 양식은 1부에서 참가자가 바로 쓰는 자료예요. 야놀자 양식의 항목 순서를 그대로 참고하면 돼요.</p>
 
       <a class="btn" href="https://app.notion.com/p/AI-426051b4d6e58154aea5e7458ff2404d" target="_blank" rel="noopener">
         노션 상세보기 <span class="arrow" aria-hidden="true">→</span>
@@ -153,6 +222,14 @@
         <span class="badge badge-personal">개인</span>
       </div>
 
+      <div class="done-row">
+        <span class="done-check" aria-hidden="true">✓</span>
+        <div>
+          <p class="done-title">11/28(토) 전포쿠로 · 전포윤술 후기 발행 완료</p>
+          <p class="done-desc">chloe_gallery · 전포놀이터 이자카야 2곳 · 사진 19장</p>
+        </div>
+      </div>
+
       <div class="block">
         <div class="block-head">
           <h4>할 일</h4>
@@ -163,9 +240,12 @@
           <li><label><input type="checkbox" data-key="personal:hamilton"><span>12/03 문화패스 &lt;해밀턴&gt; 예매</span></label></li>
           <li><label><input type="checkbox" data-key="personal:leave"><span>다음 주 연차 — 안과 · 성형외과 경과</span></label></li>
           <li><label><input type="checkbox" data-key="personal:blog"><span>미소안 보톡스 네이버 블로그 후기</span></label></li>
+          <li><label><input type="checkbox" data-key="personal:branding"><span>퍼스널 브랜딩 — 인스타 <b>@chunew__</b> · 스레드 정비</span></label></li>
         </ul>
-        <p class="progress" data-progress="personal">0 / 4 완료</p>
-      </div>      <p class="footnote">연차 날짜는 정해지면 디스코드 <b>[개인업무]</b>에 남겨 타임블록으로 옮기면 돼요.</p>
+        <p class="progress" data-progress="personal">0 / 5 완료</p>
+      </div>
+
+      <p class="footnote">연차 날짜는 정해지면 디스코드 <b>[개인업무]</b>에 남겨 타임블록으로 옮기면 돼요.</p>
 
       <a class="btn" href="https://app.notion.com/p/426051b4d6e581d39d54e6f6d915ee46" target="_blank" rel="noopener">
         노션 상세보기 <span class="arrow" aria-hidden="true">→</span>
@@ -175,7 +255,7 @@
     <!-- ③ 보다스테이 운영 · 자동화 현황 -->
     <article class="card" data-cat="company">
       <div class="card-top">
-        <span class="emoji" aria-hidden="true">🏨</span>
+        <span class="emoji emoji-company" aria-hidden="true">🏨</span>
         <div class="card-title">
           <h3>보다스테이 운영 · 자동화 현황</h3>
           <p class="card-sub">월요일 기술 복구 3건 대기</p>
@@ -183,7 +263,7 @@
         <span class="badge badge-company">회사</span>
       </div>
 
-      <div class="block">
+      <div class="block block-company">
         <div class="block-head">
           <h4>월요일(11/30) 복구</h4>
           <span class="dday dday-sm" data-date="2026-11-30">D-2</span>
@@ -212,6 +292,8 @@
         <p class="status-detail">상세 내용은 노션 페이지에서 확인 (민감정보 제외)</p>
       </div>
 
+      <p class="footnote">96회 → 14회로 줄인 이 절감 사례는 강의 ② 소재로 함께 써요.</p>
+
       <a class="btn" href="https://app.notion.com/p/426051b4d6e581e68ef7d6bb39eb7e83" target="_blank" rel="noopener">
         노션 상세보기 <span class="arrow" aria-hidden="true">→</span>
       </a>
@@ -228,11 +310,11 @@
       <a href="https://app.notion.com/p/426051b4d6e581e68ef7d6bb39eb7e83" target="_blank" rel="noopener">🏨 보다스테이 운영</a>
       <a href="https://ccbskorea.github.io/daily-routine/" target="_blank" rel="noopener">🌱 데일리 루틴 앱</a>
     </div>
-    <p class="foot-note">2026-11-28 기준 · 수정은 노션 페이지에서 · 체크 상태는 이 기기에만 저장돼요</p>
+    <p class="foot-note">업무 리포트 · 2026-11-28 기준 · 수정은 노션 페이지에서 · 체크 상태는 이 기기에만 저장돼요</p>
   </footer>
 
 </div>
 
-<script src="./app.js?v=2" defer></script>
+<script src="./app.js?v=3" defer></script>
 </body>
 </html>
