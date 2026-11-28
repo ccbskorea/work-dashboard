@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>업무 현황 · 유정</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="천유정 님의 개인 프로젝트와 보다스테이 운영 현황을 한눈에 보는 업무 대시보드">
+<meta name="theme-color" content="#F6F5FB">
+<meta name="color-scheme" content="light">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+<link rel="icon" sizes="192x192" href="./icons/icon-192.png">
+
+<!-- iOS 홈 화면 앱(PWA) 메타 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="업무 현황">
+
+<link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 헤더 ================= -->
+  <header class="hero">
+    <div class="hero-top">
+      <p class="today-label" id="todayLabel">2026년 11월 28일 토요일</p>
+      <span class="updated" id="updatedLabel">업데이트 11/28</span>
+    </div>
+    <h1 class="title">업무 현황</h1>
+    <p class="sub" id="heroSub">급한 것부터 하나씩 보면 돼요</p>
+
+    <div class="quick">
+      <a class="quick-link" href="https://app.notion.com/p/426051b4d6e581048495c8f49bf9245f" target="_blank" rel="noopener">
+        <span aria-hidden="true">📌</span> 노션 개인 업무 허브
+      </a>
+      <a class="quick-link" href="https://ccbskorea.github.io/daily-routine/" target="_blank" rel="noopener">
+        <span aria-hidden="true">🌱</span> 데일리 루틴 앱
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= 필터 탭 ================= -->
+  <nav class="tabs" role="tablist" aria-label="업무 분류 필터">
+    <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-filter="personal">개인 프로젝트</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-filter="company">보다스테이</button>
+  </nav>
+
+  <!-- ================= 마감 타임라인 / 긴급 스트립 ================= -->
+  <section class="strip" aria-labelledby="stripTitle">
+    <div class="strip-head">
+      <h2 id="stripTitle">마감 · 긴급</h2>
+      <span class="strip-hint">옆으로 넘겨보세요</span>
+    </div>
+
+    <div class="timeline" id="timeline">
+
+      <article class="tl is-urgent" data-cat="company personal" data-date="2026-11-30">
+        <div class="tl-top">
+          <span class="tl-date">11/30 <em>(월)</em></span>
+          <span class="dday" data-date="2026-11-30">D-2</span>
+        </div>
+        <ul class="tl-list">
+          <li><span class="mini badge-company">회사</span> 백탄 알림톡 · 야놀자 복구</li>
+          <li><span class="mini badge-personal">개인</span> 상생페이백 고기 구매</li>
+        </ul>
+      </article>
+
+      <article class="tl" data-cat="personal" data-date="2026-12-01">
+        <div class="tl-top">
+          <span class="tl-date">12/01 <em>(화)</em></span>
+          <span class="dday" data-date="2026-12-01">D-3</span>
+        </div>
+        <ul class="tl-list">
+          <li><span class="mini badge-personal">개인</span> 에어비앤비 밋업 프로필 · 목차 · 홍보문구 전달</li>
+        </ul>
+      </article>
+
+      <article class="tl" data-cat="personal" data-date="2026-12-03">
+        <div class="tl-top">
+          <span class="tl-date">12/03 <em>(목)</em></span>
+          <span class="dday" data-date="2026-12-03">D-5</span>
+        </div>
+        <ul class="tl-list">
+          <li><span class="mini badge-personal">개인</span> 문화패스 &lt;해밀턴&gt; 예매</li>
+        </ul>
+      </article>
+
+      <article class="tl" data-cat="personal" data-date="2026-12-15">
+        <div class="tl-top">
+          <span class="tl-date">12/15 · 12/22</span>
+          <span class="dday" data-date="2026-12-15">D-17</span>
+        </div>
+        <ul class="tl-list">
+          <li><span class="mini badge-personal">개인</span> 에어비앤비 AI 온라인 밋업 1·2부 <em class="tl-time">각 20:00</em></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 카드 ================= -->
+  <main class="cards" id="cards">
+
+    <!-- ① 에어비앤비 AI 온라인 밋업 강의 -->
+    <article class="card" data-cat="personal">
+      <div class="card-top">
+        <span class="emoji" aria-hidden="true">🎤</span>
+        <div class="card-title">
+          <h3>에어비앤비 AI 온라인 밋업 강의</h3>
+          <p class="card-sub">부산 → 전국 확대 · 2시간(등록 1h + 운영 1h)</p>
+        </div>
+        <span class="badge badge-personal">개인</span>
+      </div>
+
+      <div class="chips">
+        <span class="chip">1부 12/15 20:00 등록</span>
+        <span class="chip">2부 12/22 20:00 운영</span>
+        <span class="chip chip-money">각 30만 원 · 총 60만 원</span>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <h4>12/1(화) 마감 체크</h4>
+          <span class="dday dday-sm" data-date="2026-12-01">D-3</span>
+        </div>
+        <ul class="todo" data-card="airbnb">
+          <li><label><input type="checkbox" data-key="airbnb:photo"><span>프로필 사진 선정</span></label></li>
+          <li><label><input type="checkbox" data-key="airbnb:copy"><span>프로필 문구 확정</span></label></li>
+          <li><label><input type="checkbox" data-key="airbnb:day"><span>요일 확인 — 15/22 <b>화</b> vs 14/21 <b>월</b></span></label></li>
+          <li><label><input type="checkbox" data-key="airbnb:send"><span>프란츠님께 전달</span></label></li>
+        </ul>
+        <p class="progress" data-progress="airbnb">0 / 4 완료</p>
+      </div>
+
+      <a class="btn" href="https://app.notion.com/p/AI-426051b4d6e58154aea5e7458ff2404d" target="_blank" rel="noopener">
+        노션 상세보기 <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </article>
+
+    <!-- ② 개인 일정 · 블로그 · 할 일 -->
+    <article class="card" data-cat="personal">
+      <div class="card-top">
+        <span class="emoji" aria-hidden="true">🗓️</span>
+        <div class="card-title">
+          <h3>개인 일정 · 블로그 · 할 일</h3>
+          <p class="card-sub">마감 2건 · 연차 1건 · 블로그 1건</p>
+        </div>
+        <span class="badge badge-personal">개인</span>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <h4>할 일</h4>
+          <span class="dday dday-sm" data-date="2026-11-30">D-2</span>
+        </div>
+        <ul class="todo" data-card="personal">
+          <li><label><input type="checkbox" data-key="personal:payback"><span>11/30 상생페이백 고기 구매</span></label></li>
+          <li><label><input type="checkbox" data-key="personal:hamilton"><span>12/03 문화패스 &lt;해밀턴&gt; 예매</span></label></li>
+          <li><label><input type="checkbox" data-key="personal:leave"><span>다음 주 연차 — 안과 · 성형외과 경과</span></label></li>
+          <li><label><input type="checkbox" data-key="personal:blog"><span>미소안 보톡스 네이버 블로그 후기</span></label></li>
+        </ul>
+        <p class="progress" data-progress="personal">0 / 4 완료</p>
+      </div>      <p class="footnote">연차 날짜는 정해지면 디스코드 <b>[개인업무]</b>에 남겨 타임블록으로 옮기면 돼요.</p>
+
+      <a class="btn" href="https://app.notion.com/p/426051b4d6e581d39d54e6f6d915ee46" target="_blank" rel="noopener">
+        노션 상세보기 <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </article>
+
+    <!-- ③ 보다스테이 운영 · 자동화 현황 -->
+    <article class="card" data-cat="company">
+      <div class="card-top">
+        <span class="emoji" aria-hidden="true">🏨</span>
+        <div class="card-title">
+          <h3>보다스테이 운영 · 자동화 현황</h3>
+          <p class="card-sub">월요일 기술 복구 3건 대기</p>
+        </div>
+        <span class="badge badge-company">회사</span>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <h4>월요일(11/30) 복구</h4>
+          <span class="dday dday-sm" data-date="2026-11-30">D-2</span>
+        </div>
+        <ul class="todo" data-card="company">
+          <li><label><input type="checkbox" data-key="company:baektan"><span>백탄 알림톡 — 웹 앱 배포로 복구</span></label></li>
+          <li><label><input type="checkbox" data-key="company:yanolja"><span>야놀자 — Cloudflare 차단 해제</span></label></li>
+          <li><label><input type="checkbox" data-key="company:place"><span>플레이스 방문자 리뷰 수집 오류</span></label></li>
+        </ul>
+        <p class="progress" data-progress="company">0 / 3 완료</p>
+      </div>
+
+      <div class="status">
+        <div class="status-row">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span><b>CS 자동 응대 4채널</b> 하루 14회 운영 중</span>
+        </div>
+        <p class="status-detail">에어비앤비 8 · 카카오 3 · 톡톡 2 · DM 1회 (00~09시 휴식)</p>
+      </div>
+
+      <div class="status status-wait">
+        <div class="status-row">
+          <span class="dot-wait" aria-hidden="true"></span>
+          <span><b>확인 대기</b> — 플로우 협찬 회신 5건 · 게스트 문의 4건</span>
+        </div>
+        <p class="status-detail">상세 내용은 노션 페이지에서 확인 (민감정보 제외)</p>
+      </div>
+
+      <a class="btn" href="https://app.notion.com/p/426051b4d6e581e68ef7d6bb39eb7e83" target="_blank" rel="noopener">
+        노션 상세보기 <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </article>
+
+  </main>
+
+  <p class="empty" id="emptyState" hidden>이 분류에 표시할 카드가 없어요.</p>
+
+  <!-- ================= 푸터 ================= -->
+  <footer class="foot">
+    <div class="foot-links">
+      <a href="https://app.notion.com/p/426051b4d6e581048495c8f49bf9245f" target="_blank" rel="noopener">📌 노션 개인 업무 허브</a>
+      <a href="https://app.notion.com/p/426051b4d6e581e68ef7d6bb39eb7e83" target="_blank" rel="noopener">🏨 보다스테이 운영</a>
+      <a href="https://ccbskorea.github.io/daily-routine/" target="_blank" rel="noopener">🌱 데일리 루틴 앱</a>
+    </div>
+    <p class="foot-note">2026-11-28 기준 · 수정은 노션 페이지에서 · 체크 상태는 이 기기에만 저장돼요</p>
+  </footer>
+
+</div>
+
+<script src="./app.js?v=1" defer></script>
+</body>
+</html>
