@@ -1260,6 +1260,7 @@ body{
 }
 
 #copy-profile{white-space:normal}
+.copy-body-profile{white-space:normal;padding:12px 13px}
 
 .profile-name{
   margin:0 0 7px;
