@@ -1267,6 +1267,14 @@ body{
   color:var(--ink);
 }
 
+.profile-subhead{
+  margin:9px 0 5px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+
 .lec-list{
   margin:0;
   padding:0 0 0 15px;
